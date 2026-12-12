@@ -1,0 +1,11 @@
+{
+  "controls": [
+    { "event": "click", "action": "onControlClick" }
+  ],
+  "socket": [
+    { "event": "open",    "action": "onOpen" },
+    { "event": "close",   "action": "onClose" },
+    { "event": "message", "type": "state", "action": "onState" },
+    { "event": "message", "type": "call",  "action": "onCall" }
+  ]
+}

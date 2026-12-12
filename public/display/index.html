@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Now Calling</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="display">
+  <div id="sound-banner" class="sound-banner">🔇 Click “Enable sound” once — browsers block audio until someone interacts with the page.</div>
+  <div id="stale" class="stale" hidden>Connection lost — showing the last known information. Reconnecting…</div>
+
+  <header class="topbar">
+    <h1>Now Calling</h1>
+    <div class="controls">
+      <span id="conn" class="conn" data-state="connecting">Connecting…</span>
+      <button id="sound-btn" class="btn btn-ghost btn-sm" type="button" data-action="sound" aria-pressed="false">🔔 Enable sound</button>
+      <button id="fs-btn" class="btn btn-ghost btn-sm" type="button" data-action="fullscreen">⛶ Full screen</button>
+    </div>
+  </header>
+
+  <main class="screen">
+    <section id="now" class="now" role="status" aria-live="polite" aria-atomic="true"></section>
+    <aside class="side" aria-labelledby="next-title">
+      <h2 id="next-title">NEXT IN QUEUE</h2>
+      <ul id="queue" class="queue"></ul>
+      <p id="waiting-count" class="waiting-count"></p>
+    </aside>
+  </main>
+  <script type="module" src="/display/index.js"></script>
+</body>
+</html>

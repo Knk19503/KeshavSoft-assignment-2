@@ -1,0 +1,19 @@
+{
+  "registerForm": [
+    { "event": "submit", "action": "onRegisterSubmit" }
+  ],
+  "appointmentsPanel": [
+    { "event": "click",  "action": "onPanelClick" },
+    { "event": "change", "action": "onStatusChange" },
+    { "event": "input",  "action": "onSearchInput" }
+  ],
+  "editDialog": [
+    { "event": "submit", "action": "onEditSubmit" },
+    { "event": "click",  "action": "onEditClick" }
+  ],
+  "socket": [
+    { "event": "open",    "action": "onOpen" },
+    { "event": "close",   "action": "onClose" },
+    { "event": "message", "type": "state", "action": "onState" }
+  ]
+}

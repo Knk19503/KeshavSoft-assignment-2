@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor &amp; Registration</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Registration / Doctor <small>Appointment Registration &amp; Notification System</small></h1>
+    <span id="conn" class="conn" data-state="connecting">Connecting…</span>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="reg-title">
+      <h2 id="reg-title">Register patient</h2>
+      <form id="register-form" novalidate autocomplete="off">
+        <div class="field">
+          <label for="reg-name">Patient name</label>
+          <input id="reg-name" name="name" type="text" maxlength="60" required>
+          <div class="error" data-error-for="name" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <label for="reg-mobile">Mobile number</label>
+          <input id="reg-mobile" name="mobile" type="tel" inputmode="numeric" maxlength="16" placeholder="98765 43210" required>
+          <div class="error" data-error-for="mobile" aria-live="polite"></div>
+        </div>
+        <button class="btn btn-block" type="submit">Register &amp; generate number</button>
+      </form>
+    </section>
+
+    <section class="card" id="appointments-panel" aria-labelledby="list-title">
+      <div class="panel-head">
+        <h2 id="list-title">Appointments</h2>
+        <div class="stats" id="stats" aria-label="Summary"></div>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" id="filter-tabs" role="group" aria-label="Filter by status"></div>
+        <input id="search" type="search" placeholder="Search name, mobile, number" aria-label="Search appointments">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>No.</th><th>Patient</th><th>Mobile</th><th>Status</th><th>Registered</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate autocomplete="off">
+      <h2 id="edit-title" class="dialog-title">Edit patient <span id="edit-no"></span></h2>
+      <div class="field">
+        <label for="edit-name">Patient name</label>
+        <input id="edit-name" name="name" type="text" maxlength="60">
+        <div class="error" data-error-for="name"></div>
+      </div>
+      <div class="field">
+        <label for="edit-mobile">Mobile number</label>
+        <input id="edit-mobile" name="mobile" type="tel" inputmode="numeric" maxlength="16">
+        <div class="error" data-error-for="mobile"></div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-action="close-edit">Cancel</button>
+        <button type="submit" class="btn">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/doctor/index.js"></script>
+</body>
+</html>
