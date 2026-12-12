@@ -1,0 +1,6 @@
+node_modules/
+# Patient data never goes to Git. The folder is kept via Data/.gitkeep
+Data/*.json
+Data/*.tmp
+.env
+.DS_Store

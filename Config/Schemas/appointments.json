@@ -1,0 +1,43 @@
+{
+  "tableName": "appointments",
+  "columns": [
+    {
+      "field": "pk",
+      "title": "Appointment No",
+      "type": "number",
+      "primary": true,
+      "isInput": false,
+      "isConsider": true
+    },
+    {
+      "field": "name",
+      "title": "Patient name",
+      "type": "text",
+      "isInput": true,
+      "isConsider": true,
+      "minLength": 2,
+      "maxLength": 60
+    },
+    {
+      "field": "mobile",
+      "title": "Mobile number",
+      "type": "text",
+      "isInput": true,
+      "isConsider": true,
+      "pattern": "^[6-9][0-9]{9}$"
+    },
+    {
+      "field": "status",
+      "title": "Status",
+      "type": "text",
+      "isInput": false,
+      "isConsider": true,
+      "enum": ["Waiting", "Called", "Completed"],
+      "defaultValue": "Waiting"
+    },
+    { "field": "createdAt",   "title": "Registered at", "type": "text", "isInput": false, "isConsider": true },
+    { "field": "updatedAt",   "title": "Updated at",    "type": "text", "isInput": false, "isConsider": true },
+    { "field": "calledAt",    "title": "Called at",     "type": "text", "isInput": false, "isConsider": true },
+    { "field": "completedAt", "title": "Completed at",  "type": "text", "isInput": false, "isConsider": true }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "appointment-registration-notification-system",
+  "version": "1.0.0",
+  "description": "Appointment registration (doctor) interface and live display interface, built on KeshavSoft libraries.",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "appointments",
+    "keshavsoft",
+    "kschema",
+    "websocket"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@keshavsoft/kschema": "^1.18.1",
+    "express": "^5.3.0",
+    "ws": "^8.23.2"
+  }
+}
